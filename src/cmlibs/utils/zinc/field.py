@@ -396,7 +396,7 @@ def create_field_finite_element_clone(source_field: Field, name: str, managed=Fa
 
 
 def find_or_create_field_finite_element(fieldmodule: Fieldmodule, name: str, components_count: int,
-                                        component_names=None, managed=False, type_coordinate=False)\
+                                        component_names=None, managed=True, type_coordinate=False)\
         -> FieldFiniteElement:
     """
     Finds or creates a finite element field for the specified number of real components.
@@ -405,7 +405,7 @@ def find_or_create_field_finite_element(fieldmodule: Fieldmodule, name: str, com
     :param name:  Name of field to find or create.
     :param components_count: Number of components / dimension of field, from 1 to 3.
     :param component_names: Optional list of component names.
-    :param managed: Managed state of field if created here.
+    :param managed: Managed state of field if created here. Default is True.
     :param type_coordinate: Default value of flag indicating field gives geometric coordinates.
     :return: Zinc FieldFiniteElement, invalid if error.
     """

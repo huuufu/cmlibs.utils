@@ -1,7 +1,8 @@
 import math
 import unittest
 
-from cmlibs.utils.zinc.field import create_field_finite_element, create_xi_reference_jacobian_determinant_field
+from cmlibs.utils.zinc.field import create_field_finite_element, create_xi_reference_jacobian_determinant_field, \
+    find_or_create_field_finite_element
 from cmlibs.utils.zinc.finiteelement import get_scalar_field_minimum_in_mesh
 from cmlibs.zinc.context import Context
 from cmlibs.zinc.result import RESULT_OK
@@ -94,6 +95,16 @@ class ZincMeshTestCase(unittest.TestCase):
         result = get_scalar_field_minimum_in_mesh(jacobian, mesh_group)
         self.assertEqual(1, result[0])
         self.assertGreater(0.0, result[1])
+
+    def test_find_or_create_field_finite_element_managed(self):
+        context = Context("test")
+        fm = context.createRegion().getFieldmodule()
+
+        field = find_or_create_field_finite_element(fm, "managed by default", 3)
+        self.assertTrue(field.isManaged())
+
+        field = find_or_create_field_finite_element(fm, "not managed", 3, managed=False)
+        self.assertFalse(field.isManaged())
 
 
 if __name__ == "__main__":
